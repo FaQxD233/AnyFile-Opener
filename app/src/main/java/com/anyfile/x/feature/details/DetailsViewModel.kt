@@ -62,12 +62,19 @@ class DetailsViewModel(application: Application) : AndroidViewModel(application)
             )
             // Recognizing a document URI asks the package manager.
             val path = withContext(Dispatchers.IO) { FileLocation.path(app, uri, metadata.dataPath) }
+            val opened = if (path == null || metadata.lastModified == null) {
+                FileInspector.withIoTimeout(FileInspector.METADATA_TIMEOUT_MS) {
+                    FileLocation.openedFile(app, uri)
+                }
+            } else {
+                null
+            }
             _info.value = Info(
                 inspection = inspection,
                 suggestion = NameCheck.check(inspection.displayName, inspection.result),
-                path = path,
+                path = path ?: opened?.path,
                 readableUri = FileLocation.readableUri(uri),
-                modified = metadata.lastModified
+                modified = metadata.lastModified ?: opened?.lastModified
             )
         }
     }

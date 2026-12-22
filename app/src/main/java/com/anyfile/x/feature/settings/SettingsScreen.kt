@@ -238,7 +238,8 @@ private fun HelpContent() {
                 "Save: stores a copy anywhere, with a wrong extension corrected. Copies keep " +
                     "running in the background with a progress notification.",
                 "Share: sends the file to another app, such as a file manager.",
-                "Details: path, size, modification time, checksums and, for APKs, package details."
+                "Details: path, URI, size, modification time, checksums and, for APKs, package " +
+                    "details. A path inside another app's folder may need a root file manager."
             )
         )
         HelpSection(

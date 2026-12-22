@@ -9,7 +9,7 @@
 - **Binary Signature Detection**: Identifies files by their magic bytes (headers), not just unreliable extensions.
 - **Robust URI Forwarding**: Ensures target apps (like VLC, MX Player, or Installers) have proper permissions to read files from restricted folders.
 - **Universal Handler**: Registers for `*/*` to provide a fallback when the system is stumped.
-- **File Details**: Path (or URI) with a copy button, size, modification time, MD5/SHA-256 checksums and APK details, including certificates replaced through key rotation.
+- **File Details**: Path and URI with copy buttons, size, modification time, MD5/SHA-256 checksums and APK details, including certificates replaced through key rotation.
 - **Extension Fixes**: Flags files whose extension does not match their content; save a copy or open them under the corrected name.
 - **Light & Dark Themes**: System default, light or dark, built around a midnight `#1F1E33` palette.
 - **Background Copies**: Saving a copy, or preparing one under a corrected name, keeps running with a progress notification and a cancel action.
@@ -83,7 +83,7 @@ To build without publishing, for example to verify a change, set
 - [x] URI Permission Bridging
 - [x] Deep peeking for ZIP/Office/ISO formats
 - [x] Recent Files History
-- [x] File details sheet (path, size, modification time, checksums, APK details)
+- [x] File details sheet (path, URI, size, modification time, checksums, APK details)
 - [x] Extension mismatch warnings, Save copy and corrected-name forwarding
 - [x] Home Screen Widgets
 - [x] Settings & Themes (system, light, dark)

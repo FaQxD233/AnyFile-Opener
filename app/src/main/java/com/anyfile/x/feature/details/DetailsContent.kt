@@ -84,19 +84,9 @@ private fun FileDetails(info: DetailsViewModel.Info, onCopy: (String, String) ->
     }
     info.suggestion?.let { NameHint("${it.message}. Suggested name: ${it.suggestedName}") }
 
-    // Only some providers reveal a path; otherwise the URI is what identifies the file.
-    val location = info.path ?: info.readableUri
-    val locationLabel = if (info.path != null) "Path" else "URI"
-    Field(locationLabel) {
-        SelectionContainer {
-            Text(location, style = MaterialTheme.typography.bodyMedium)
-        }
-        TextButton(onClick = { onCopy(locationLabel, location) }) {
-            Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(if (info.path != null) "Copy path" else "Copy URI")
-        }
-    }
+    // The path leads file managers to the file; the URI is what apps can open.
+    info.path?.let { Location("Path", it, "Copy path", onCopy) }
+    Location("URI", info.readableUri, "Copy URI", onCopy)
     Field("Size") {
         Text(
             inspection.size?.let {
@@ -107,6 +97,20 @@ private fun FileDetails(info: DetailsViewModel.Info, onCopy: (String, String) ->
     }
     Field("Modified") {
         Text(info.modified?.let(::formatDateTime) ?: "Unknown", style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun Location(label: String, value: String, copyLabel: String, onCopy: (String, String) -> Unit) {
+    Field(label) {
+        SelectionContainer {
+            Text(value, style = MaterialTheme.typography.bodyMedium)
+        }
+        TextButton(onClick = { onCopy(label, value) }) {
+            Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(copyLabel)
+        }
     }
 }
 

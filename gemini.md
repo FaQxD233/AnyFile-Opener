@@ -38,7 +38,7 @@ Unlike standard file managers, AnyFile X inspects the **Magic Bytes** of every f
 Automatically handles the complex `FLAG_GRANT_READ_URI_PERMISSION` propagation, ensuring that target applications (media players, document viewers, package installers) have explicit permission to read the file URI.
 
 ### 📊 File Details (`DetailsBottomSheet`)
-- **Location**: A file-system path when one can be derived (file://, storage and download documents, the legacy `_data` column, see `FileLocation`), otherwise the URI, with a copy button.
+- **Location**: The URI, plus a file-system path when one can be derived (file://, storage and download documents, the legacy `_data` column, or the file behind the opened descriptor, see `FileLocation`), each with a copy button.
 - **Metadata**: Detected type with confidence and evidence, size and modification time.
 - **Checksums & APK Info**: MD5/SHA-256 in one pass; package, version, SDK levels and signing certificate fingerprints for APKs, with certificates replaced through key rotation listed separately.
 
@@ -83,7 +83,7 @@ To ensure long-term reliability and prevent the "messed up" states typical of le
 - [x] **Material 3 Implementation** (`AnyFileOpenerTheme`, System/Light/Dark, `#1F1E33` palette)
 - [x] **Compose UI** (screens and fragment-hosted Compose bottom sheets)
 - [x] **Background File Tasks** (`FileTasks`, `FileTaskService` progress notification)
-- [x] **File Details** (path, size, modification time, checksums, APK info)
+- [x] **File Details** (path, URI, size, modification time, checksums, APK info)
 - [x] **Share Action** (Hand files to file managers / other apps via ACTION_SEND)
 - [x] **Production Signing Configuration** (Graceful `keystore.properties` support)
 - [x] **Repository Relocation** (Synchronized at `AnyFile-Opener`)

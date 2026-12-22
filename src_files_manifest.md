@@ -67,7 +67,7 @@ app/src
 | :--- | :--- |
 | [`launcher/LauncherScreen.kt`](app/src/main/java/com/anyfile/x/feature/launcher/LauncherScreen.kt), [`LauncherViewModel.kt`](app/src/main/java/com/anyfile/x/feature/launcher/LauncherViewModel.kt) | Home screen: pick a file, see the detection, act on it, manual MIME override, recent files. |
 | [`openas/OpenAsBottomSheet.kt`](app/src/main/java/com/anyfile/x/feature/openas/OpenAsBottomSheet.kt), [`OpenAsContent.kt`](app/src/main/java/com/anyfile/x/feature/openas/OpenAsContent.kt), [`OpenAsViewModel.kt`](app/src/main/java/com/anyfile/x/feature/openas/OpenAsViewModel.kt) | One queued file: summary, actions, "Open as type" grid, skip and cancel; reports its outcome to `MainActivity`. |
-| [`details/DetailsBottomSheet.kt`](app/src/main/java/com/anyfile/x/feature/details/DetailsBottomSheet.kt), [`DetailsContent.kt`](app/src/main/java/com/anyfile/x/feature/details/DetailsContent.kt), [`DetailsViewModel.kt`](app/src/main/java/com/anyfile/x/feature/details/DetailsViewModel.kt) | Name, type, path or URI, size, modification time, checksums and APK details. |
+| [`details/DetailsBottomSheet.kt`](app/src/main/java/com/anyfile/x/feature/details/DetailsBottomSheet.kt), [`DetailsContent.kt`](app/src/main/java/com/anyfile/x/feature/details/DetailsContent.kt), [`DetailsViewModel.kt`](app/src/main/java/com/anyfile/x/feature/details/DetailsViewModel.kt) | Name, type, path, URI, size, modification time, checksums and APK details. |
 | [`settings/SettingsScreen.kt`](app/src/main/java/com/anyfile/x/feature/settings/SettingsScreen.kt) | Auto-open, fallback MIME, theme, help and about. |
 | [`common/ComposeBottomSheet.kt`](app/src/main/java/com/anyfile/x/feature/common/ComposeBottomSheet.kt) | Bottom sheet fragment with themed Compose content, opened expanded, not closable while busy. |
 | [`common/FileSummary.kt`](app/src/main/java/com/anyfile/x/feature/common/FileSummary.kt), [`FileActions.kt`](app/src/main/java/com/anyfile/x/feature/common/FileActions.kt), [`FileNameText.kt`](app/src/main/java/com/anyfile/x/feature/common/FileNameText.kt), [`TaskRows.kt`](app/src/main/java/com/anyfile/x/feature/common/TaskRows.kt) | Shared components: file summary and type icons, action buttons with `Open with <app>`, names that keep their extension, task progress rows. |
@@ -84,7 +84,7 @@ app/src
 | [`routing/SystemFileManager.kt`](app/src/main/java/com/anyfile/x/routing/SystemFileManager.kt) | Opens DocumentsUI at internal storage. |
 | [`tasks/FileTasks.kt`](app/src/main/java/com/anyfile/x/tasks/FileTasks.kt), [`FileTaskService.kt`](app/src/main/java/com/anyfile/x/tasks/FileTaskService.kt) | Background copies with progress, cancel and results; the foreground service with the progress notification. |
 | `files/FileBridge.kt`, `FileExporter.kt`, `StreamPump.kt` | Cached copies served by FileProvider, writing to a created document, the shared read loop. |
-| `files/FileHasher.kt`, `ApkInfoReader.kt`, `FileLocation.kt` | MD5/SHA-256, APK package details, readable path of a URI. |
+| `files/FileHasher.kt`, `ApkInfoReader.kt`, `FileLocation.kt` | MD5/SHA-256, APK package details, path of a URI, also from the opened file. |
 | `data/PrefsManager.kt`, `RecentFileStore.kt`, `RecentFile.kt` | Settings in SharedPreferences, recent files in DataStore. |
 | `ui/Theme.kt`, `ThemePreference.kt` | Color schemes and the System/Light/Dark choice. |
 | `widget/FolderWidgetProvider.kt`, `FolderShortcutActivity.kt` | Home screen widget and the activity it starts. |
@@ -110,4 +110,5 @@ app/src
 | `NameCheckTest.kt` | Mismatch detection and corrected names. |
 | `TextEncodingTest.kt` | Encoding detection. |
 | `FileHasherTest.kt`, `FileInspectorTest.kt` | Digests and progress; time limits. |
+| `FileLocationTest.kt` | Paths read back from an opened descriptor. |
 | `FileQueueTest.kt` | Queue order and the next step after each outcome. |
